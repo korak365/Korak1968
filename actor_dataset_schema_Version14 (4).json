@@ -1,0 +1,39 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "platform": { "type": "string", "description": "Platform: TikTok or Instagram" },
+    "handle": { "type": "string", "description": "Creator handle or product account" },
+    "postId": { "type": "string", "description": "Unique post/video id (e.g., TikTok id or Instagram reel id)" },
+    "postUrl": { "type": "string", "description": "Post URL" },
+    "views": { "type": "integer", "description": "View count (if available)" },
+    "likes": { "type": "integer", "description": "Like count" },
+    "comments": { "type": "integer", "description": "Comment count" },
+    "shares": { "type": "integer", "description": "Share count" },
+    "authorFollowers": { "type": "integer", "description": "Author follower count (if available)" },
+    "engagementRate": { "type": "number", "description": "Engagement rate = (likes+comments+shares)/followers" },
+    "growthPct": { "type": "number", "description": "Percent growth since last snapshot" },
+    "prevMetricsKey": { "type": "string", "description": "KVS key for previous snapshot" },
+    "screenshotKey": { "type": "string", "description": "KVS key for screenshot (if saved)" },
+    "metadata": { "type": "object", "description": "Raw extracted metadata" },
+    "timestamp": { "type": "string", "description": "ISO 8601 timestamp" }
+  },
+  "views": {
+    "overview": {
+      "title": "Trends Overview",
+      "transformation": { "fields": ["platform","handle","postId","likes","views","engagementRate","growthPct","timestamp"] },
+      "display": {
+        "component": "table",
+        "properties": {
+          "platform": { "label": "Platform", "format": "text" },
+          "handle": { "label": "Handle", "format": "text" },
+          "postId": { "label": "Post ID", "format": "text" },
+          "likes": { "label": "Likes", "format": "number" },
+          "views": { "label": "Views", "format": "number" },
+          "engagementRate": { "label": "Engagement", "format": "number" },
+          "growthPct": { "label": "Growth %", "format": "number" },
+          "timestamp": { "label": "When", "format": "text" }
+        }
+      }
+    }
+  }
+}

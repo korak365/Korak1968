@@ -1,0 +1,21 @@
+{
+  "name": "trend-forecaster",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Identifies viral products on TikTok and Instagram Shop by tracking engagement and growth.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "apify": "^3.4.2",
+    "crawlee": "^3.13.8",
+    "node-fetch": "^2.6.7",
+    "playwright": "^1.38.0",
+    "cheerio": "^1.0.0-rc.12"
+  },
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "author": "Trend Forecaster",
+  "license": "ISC"
+}

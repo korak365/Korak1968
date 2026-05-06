@@ -1,0 +1,95 @@
+{
+  "title": "Input schema for Trend Forecaster",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Mode",
+      "type": "string",
+      "description": "How to fetch metrics: 'api' uses partner endpoints (preferred); 'browser' renders pages with Playwright.",
+      "default": "browser",
+      "enum": ["api", "browser"]
+    },
+    "apiBaseUrl": {
+      "title": "Partner API base URL",
+      "type": "string",
+      "description": "If you have partner APIs for TikTok/Instagram, set base URL for API mode.",
+      "default": ""
+    },
+    "apiTokenKvKey": {
+      "title": "API token KVS key",
+      "type": "string",
+      "default": "TREND_FORECASTER_API_TOKEN"
+    },
+    "startUrls": {
+      "title": "Start URLs",
+      "type": "array",
+      "editor": "requestListSources",
+      "prefill": [
+        { "url": "https://www.tiktok.com/@seller/video/1234567890" },
+        { "url": "https://www.instagram.com/reel/EXAMPLE/" }
+      ]
+    },
+    "loginCredentialsKvKey": {
+      "title": "Login credentials KVS key (browser mode, optional)",
+      "type": "string",
+      "description": "KVS key with JSON {\"username\":\"...\",\"password\":\"...\"} for accounts you own (only if needed).",
+      "default": ""
+    },
+    "selectors": {
+      "title": "Selectors (browser mode)",
+      "type": "object",
+      "description": "CSS selectors used to extract metrics. These are best-effort; tune per target.",
+      "default": {
+        "likes": "button[data-e2e=\"like-button\"] , .like-count, .tiktok-1fxv3mt-ButtonText, .x8qb6yl ._aacl",
+        "comments": ".comment-count, .x1i10hfl ._aacr, .tiktok-1fxv3mt-CommentNumber",
+        "shares": ".share-count, .tiktok-1fxv3mt-ShareNumber",
+        "views": "strong.video-count, .play-count, .tiktok-1fxv3mt-VideoCount",
+        "authorFollowers": ".tiktok-1fxv3mt-Followers, .x1ey2m1c ._ac2a"
+      }
+    },
+    "maxRequestsPerCrawl": {
+      "title": "Max requests per crawl",
+      "type": "integer",
+      "default": 500
+    },
+    "concurrency": {
+      "title": "Max concurrency (browser instances)",
+      "type": "integer",
+      "default": 3
+    },
+    "growthWindowHours": {
+      "title": "Growth window (hours)",
+      "type": "integer",
+      "description": "Time window to compare metrics against previous snapshot",
+      "default": 6
+    },
+    "growthAlertPct": {
+      "title": "Growth alert percentage",
+      "type": "number",
+      "description": "Percent growth (e.g., 50 means +50%) that triggers webhook alert",
+      "default": 50
+    },
+    "saveScreenshots": {
+      "title": "Save screenshots",
+      "type": "boolean",
+      "default": false
+    },
+    "webhookUrl": {
+      "title": "Webhook URL",
+      "type": "string",
+      "default": ""
+    },
+    "storagePrefix": {
+      "title": "KVS storage prefix",
+      "type": "string",
+      "default": "trend-forecaster"
+    },
+    "respectRobots": {
+      "title": "Respect robots.txt",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["startUrls", "mode"]
+}
